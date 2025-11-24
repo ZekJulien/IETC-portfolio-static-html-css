@@ -1,0 +1,148 @@
+@import url("style.css");
+
+.about-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+}
+
+.bio .lead {
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-md);
+    border-left: 4px solid var(--primary-color);
+    padding-left: var(--spacing-md);
+}
+
+.timeline {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.timeline-item {
+    padding: 10px 40px;
+    position: relative;
+    background-color: inherit;
+    width: 50%;
+}
+
+.timeline-item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    width: 6px;
+    background-color: var(--primary-color);
+    top: 25px;
+    bottom: -25px;
+    right: -3px;
+    z-index: 0;
+}
+
+.timeline-item.right:not(:last-child)::before {
+    left: -3px;
+    right: auto;
+}
+
+.timeline-item::after {
+    content: '';
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    right: -17px;
+    background-color: var(--bg-card);
+    border: 4px solid var(--primary-color);
+    top: 15px;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.left {
+    left: 0;
+}
+
+.right {
+    left: 50%;
+}
+
+.right::after {
+    left: -16px;
+}
+
+.content {
+    padding: 20px 30px;
+    background-color: var(--bg-card);
+    position: relative;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s ease;
+}
+
+.content:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-color);
+}
+
+.timeline-item .date {
+    display: inline-block;
+    font-weight: bold;
+    background-color: #333;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+    margin-right: 1rem;
+}
+
+.timeline-item .institution {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+@media screen and (max-width: 768px) {
+    .timeline-item:not(:last-child)::before {
+        left: 32px !important;
+        right: auto;
+        top: 25px;
+        bottom: -25px;
+    }
+
+    .timeline-item.left:not(:last-child)::before {
+        left: 32px !important;
+        right: auto;
+    }
+
+    .timeline-item.right:not(:last-child)::before {
+        left: 32px !important;
+        right: auto;
+    }
+
+    .timeline-item {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 25px;
+    }
+
+    .timeline-item::after {
+        left: 18.5px !important;
+        right: auto;
+    }
+
+    .left::after {
+        left: 18.5px !important;
+        right: auto;
+    }
+
+    .right::after {
+        left: 18.5px !important;
+        right: auto;
+    }
+
+    .right {
+        left: 0%;
+    }
+
+    .left {
+        left: 0%;
+    }
+}
